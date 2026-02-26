@@ -2,7 +2,10 @@ import Database from 'better-sqlite3';
 import path from 'path';
 import fs from 'fs';
 
-const DB_PATH = path.join(process.cwd(), 'data', 'snapform.db');
+const isVercel = process.env.VERCEL === '1';
+const DB_PATH = isVercel
+  ? path.join('/tmp', 'snapform.db')
+  : path.join(process.cwd(), 'data', 'snapform.db');
 
 let db: Database.Database | null = null;
 
